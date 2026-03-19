@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>TO-DO List</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 30px;
+            background-color: #f5f6fa;
+        }
+
+        .pc-1 {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .ic-1,
+        .ic-2 {
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .ic-1 {
+            width: 180px;
+        }
+
+        .ic-2 {
+            width: 160px;
+            margin-left: 8px;
+            margin-right: 8px;
+        }
+
+        .ic-1:focus,
+        .ic-2:focus {
+            border-color: #4CAF50;
+        }
+
+        .bc-1 {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .bc-1:hover {
+            background-color: #218838;
+        }
+
+        .dc-1 {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .d-1 p {
+            display: contents;
+        }
+
+        .dc-2 {
+            display: grid;
+            grid-template-columns: 200px 150px 80px;
+            column-gap: 15px;
+            row-gap: 12px;
+            padding-top: 15px;
+            align-items: center;
+        }
+
+        .dc-2>div {
+            display: contents;
+        }
+
+        .dc-2 div {
+            background: white;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p>Todo List</p>
+    <input class="ic-1 i-1 i-3" placeholder="Todo name" type="text">
+    <input class="ic-2 i-2" type="date">
+    <button onclick="add()" class="bc-1">Add</button>
+    <div class="d-1 dc-2"></div>
+
+    <script>
+        let l = [{ name: 'Hi', dd: '2022-12-23' }];
+        dis();
+        function dis() {
+            let todohtml = ``;
+            for (let i = 0; i < l.length; i++) {
+                let { name, dd } = l[i];
+                let html = `<div>
+                        <div>${name}</div>
+                        <div>${dd}</div>                        
+                        <button onclick="
+                            l.splice(${i}, 1);
+                            dis();
+                        " class="dc-1">Delete</button></div>`;
+                todohtml += html;
+            }
+            document.querySelector('.d-1').innerHTML = todohtml;
+        }
+
+        function add() {
+            let v = document.querySelector('.i-3');
+            let name = v.value;
+            let v1 = document.querySelector('.i-2');
+            let dd = v1.value;
+            l.push({ name, dd });
+            v.value = '';
+            dis();
+        }
+    </script>
+</body>
+
+</html>
